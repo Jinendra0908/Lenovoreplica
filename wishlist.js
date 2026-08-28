@@ -45,28 +45,18 @@ function buybutton(card){
     });
     return buyButton;
 }
-function removebutton(card){
-    let removeButton = document.createElement("button");
-    removeButton.textContent = 'Remove';
-    removeButton.classList.add('remove');
-    removeButton.addEventListener('click',()=>{
-        cardNumber = card.id;
-    });
-    return removeButton;
-}
 function createCard(card){
     let cardImg = createImage(card);
     let nameh2 = productName(card);
     let price = productPrice(card);
     let buyButton = buybutton(card);
-    let removeButton = removebutton(card);
 
     let division = document.createElement("div");
     division.appendChild(cardImg);
     division.appendChild(nameh2);
     division.appendChild(price);
     division.appendChild(buyButton);
-    division.appendChild(removeButton);
+
     division.classList.add('productcard');
 
     return division;
@@ -76,19 +66,3 @@ function createCard(card){
     wishCard.forEach((card) => {
         cardContainer.appendChild(createCard(card));
     })    
-//code to reemove item
-let remove = document.querySelectorAll(".remove");
-function removeFromLocalStorage(cardData,cardNumber){
-    for(let i =0;i< cardData.length;i++){
-        if(cardData[i].id == cardNumber){
-            localStorage.remove("wishlist" + cardData[i]['id']);
-        }
-    }
-}
-remove.forEach((button) =>{
-    button.addEventListener('click',() =>{
-        alert("id");
-        removeFromLocalStorage(cardData,cardNumber);
-        alert(cardNumber);
-    })
-})
